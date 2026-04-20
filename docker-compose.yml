@@ -1,0 +1,19 @@
+services:
+  app:
+    image: sorting-visualizer 
+    container_name: Sorting-Visualizer 
+    ports:
+      - 127.0.0.1:5173:5173
+      - 127.0.0.1:9229:9229
+
+    volumes:
+      - ./src/:/app/sorting-visualizer/src/
+      - ./package-lock.json:/app/sorting-visualizer/package-lock.json
+      - ./package.json:/app/sorting-visualizer/package.json
+    networks:
+      - my-network
+    environment:
+      DEBUG_FLAG: "--inspect=0.0.0.0:9229"
+networks:
+  my-network:
+    driver: bridge
